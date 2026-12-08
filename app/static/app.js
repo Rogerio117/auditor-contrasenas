@@ -8,12 +8,18 @@ const NIVELES = {
 
 const $ = (id) => document.getElementById(id);
 
-async function auditar(passwords) {
-  const resp = await fetch("/api/auditar", {
+async function auditar(passwords, ruta = "/api/auditar") {
+  const resp = await fetch(ruta, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ passwords: passwords }),
   });
+  if (resp.status === 401) {
+    throw new Error("Inicia sesión para auditar lotes.");
+  }
+  if (resp.status === 429) {
+    throw new Error("Demasiadas peticiones. Espera un minuto.");
+  }
   if (!resp.ok) {
     throw new Error("El servidor respondió con el código " + resp.status);
   }
@@ -76,7 +82,7 @@ $("form-lote").addEventListener("submit", async (evento) => {
     return;
   }
   try {
-    const resultados = await auditar(lineas);
+    const resultados = await auditar(lineas, "/api/auditar-lote");
     const cuerpo = document.querySelector("#tabla-lote tbody");
     cuerpo.replaceChildren();
     const conteo = {};
