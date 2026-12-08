@@ -1,4 +1,6 @@
 from pathlib import Path
+import bcrypt
+
 
 from app.core.entropia import (
     calcular_entropia, clasificar, formatear_tiempo, tiempo_crackeo_segundos,
@@ -40,3 +42,14 @@ def auditar(password: str) -> dict:
         "patrones": patrones,
         "nivel": nivel,
     }
+
+def hash_seguro(password: str, rondas: int = 10) -> str:
+    """Hash bcrypt con salt. bcrypt solo admite 72 bytes, por eso se recorta."""
+    datos = password.encode("utf-8")[:72]
+    return bcrypt.hashpw(datos, bcrypt.gensalt(rounds=rondas)).decode("ascii")
+
+
+def auditar_con_hash(password: str) -> dict:
+    resultado = auditar(password)
+    resultado["hash"] = hash_seguro(password)
+    return resultado
