@@ -48,7 +48,7 @@ def _conectar():
     if url:
         import psycopg
 
-        conexion = psycopg.connect(url)
+        conexion = psycopg.connect(url, connect_timeout=10)
         tabla = TABLA_POSTGRES
     else:
         conexion = sqlite3.connect(_ruta())
