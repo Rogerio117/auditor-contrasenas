@@ -108,3 +108,13 @@ def test_login_con_sesion_manda_al_index(cliente):
     iniciar_sesion(cliente)
     r = cliente.get("/login", follow_redirects=False)
     assert r.status_code == 303 and r.headers["location"] == "/"
+
+
+def test_lote_respeta_el_maximo_configurado(cliente, monkeypatch):
+    monkeypatch.setenv("LOTE_MAX", "3")
+    monkeypatch.setenv("PROCESOS", "1")
+    assert iniciar_sesion(cliente).status_code == 303
+    r = cliente.post("/api/auditar-lote", json={"passwords": ["a", "b", "c", "d"]})
+    assert r.status_code == 422
+    r = cliente.post("/api/auditar-lote", json={"passwords": ["a", "b", "c"]})
+    assert r.status_code == 200 and len(r.json()["resultados"]) == 3

@@ -1,4 +1,5 @@
 import os
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, Request
@@ -7,11 +8,19 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.middleware.sessions import SessionMiddleware
 
+from app.core import basedatos
 from app.routes import auditoria, usuarios
 
 BASE = Path(__file__).resolve().parent
 
-app = FastAPI(title="Auditor de Contraseñas")
+
+@asynccontextmanager
+async def ciclo_de_vida(app: FastAPI):
+    basedatos.sembrar_si_vacia()      # al arrancar: si la base está vacía, la llena con datos de ejemplo
+    yield
+
+
+app = FastAPI(title="Auditor de Contraseñas", lifespan=ciclo_de_vida)
 
 app.add_middleware(
     SessionMiddleware,
