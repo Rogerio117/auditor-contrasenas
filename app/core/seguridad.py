@@ -16,3 +16,12 @@ def verificar_credenciales(usuario: str, password: str) -> bool:
     except ValueError:
         password_ok = False
     return usuario_ok and password_ok
+
+
+def verificar_acceso(usuario: str, password: str) -> bool:
+    """Primero busca en la tabla de usuarios; si no está, prueba con el admin de las variables de entorno."""
+    from app.core import usuarios_db
+
+    if usuarios_db.verificar_usuario(usuario, password):
+        return True
+    return verificar_credenciales(usuario, password)
