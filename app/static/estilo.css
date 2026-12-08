@@ -1,0 +1,60 @@
+/* Paleta inspirada en la UADY: azul marino y dorado. Si el Manual de Identidad dice otros valores, cámbialos aquí. */
+:root {
+  --azul: #0b2545;
+  --azul-medio: #13376b;
+  --dorado: #c9a227;
+  --dorado-claro: #f3e3a3;
+  --fondo: #f4f6fa;
+  --texto: #1b2a41;
+}
+
+body { background: var(--fondo); color: var(--texto); }
+
+/* Encabezado */
+.encabezado {
+  background: linear-gradient(135deg, var(--azul) 0%, var(--azul-medio) 100%);
+  border-bottom: 4px solid var(--dorado);
+  color: #fff;
+}
+.encabezado .marca { font-weight: 700; letter-spacing: .3px; color: #fff; text-decoration: none; }
+.encabezado .marca span { color: var(--dorado); }
+.encabezado .lema { color: var(--dorado-claro); font-style: italic; }
+.hero { padding: 2.5rem 0 3.5rem; }
+.hero h1 { font-weight: 700; }
+.hero p { color: #d6e0f0; max-width: 620px; }
+
+/* Tarjetas */
+.tarjeta {
+  background: #fff; border: 0; border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(11, 37, 69, .10);
+}
+.sube { margin-top: -2.2rem; }          /* la tarjeta se encima sobre el encabezado */
+
+/* Botones y campos */
+.btn-uady { background: var(--dorado); border-color: var(--dorado); color: var(--azul); font-weight: 600; }
+.btn-uady:hover, .btn-uady:focus { background: #b08d1c; border-color: #b08d1c; color: #fff; }
+.btn-azul { background: var(--azul); border-color: var(--azul); color: #fff; }
+.btn-azul:hover { background: var(--azul-medio); border-color: var(--azul-medio); color: #fff; }
+.btn-borde { border-color: var(--azul); color: var(--azul); }
+.btn-borde:hover { background: var(--azul); color: #fff; }
+.form-control:focus { border-color: var(--dorado); box-shadow: 0 0 0 .2rem rgba(201, 162, 39, .25); }
+
+/* Resultado */
+.metrica { background: var(--fondo); border-radius: 10px; padding: .8rem 1rem; height: 100%; }
+.metrica .etiqueta { font-size: .78rem; text-transform: uppercase; letter-spacing: .6px; color: #5b6b85; }
+.metrica .valor { font-size: 1.25rem; font-weight: 700; color: var(--azul); }
+.progress { height: 16px; border-radius: 10px; background: #e3e8f0; }
+.progress-bar { transition: width .5s ease; }
+
+/* Niveles de seguridad (colores semánticos) */
+.nivel-muy-debil  { background-color: #c62828; color: #fff; }
+.nivel-debil      { background-color: #e65100; color: #fff; }
+.nivel-media      { background-color: #f9a825; color: #1b2a41; }
+.nivel-fuerte     { background-color: #2e7d32; color: #fff; }
+.nivel-muy-fuerte { background-color: #0b2545; color: #fff; }
+
+/* Tabla del lote */
+.tabla-lote thead th { background: var(--azul); color: #fff; font-weight: 600; border: 0; }
+.tabla-lote tbody tr:nth-child(even) { background: #f0f3f9; }
+
+.pie { color: #5b6b85; border-top: 3px solid var(--dorado-claro); }
