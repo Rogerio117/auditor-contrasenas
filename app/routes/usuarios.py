@@ -13,6 +13,8 @@ templates = Jinja2Templates(directory=Path(__file__).resolve().parents[1] / "tem
 
 @router.get("/login", response_class=HTMLResponse)
 def pagina_login(request: Request):
+    if request.session.get("usuario"):
+        return RedirectResponse("/", status_code=303)           # ya tiene sesión
     return templates.TemplateResponse(request, "login.html", {"error": None})
 
 

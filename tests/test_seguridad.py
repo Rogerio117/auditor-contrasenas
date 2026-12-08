@@ -81,7 +81,7 @@ def test_limite_general_de_la_api(cliente):
 
 
 def test_cabeceras_de_seguridad(cliente):
-    r = cliente.get("/")
+    r = cliente.get("/login")
     assert r.status_code == 200
     assert r.headers["x-content-type-options"] == "nosniff"
     assert r.headers["x-frame-options"] == "DENY"
@@ -91,3 +91,20 @@ def test_cookie_de_sesion_no_es_accesible_desde_js(cliente):
     r = iniciar_sesion(cliente)
     assert "httponly" in r.headers["set-cookie"].lower()
     assert "samesite=lax" in r.headers["set-cookie"].lower()
+
+
+def test_index_sin_sesion_manda_al_login(cliente):
+    r = cliente.get("/", follow_redirects=False)
+    assert r.status_code == 303 and r.headers["location"] == "/login"
+
+
+def test_index_con_sesion_se_muestra(cliente):
+    iniciar_sesion(cliente)
+    r = cliente.get("/")
+    assert r.status_code == 200 and "Salir" in r.text and "admin" in r.text
+
+
+def test_login_con_sesion_manda_al_index(cliente):
+    iniciar_sesion(cliente)
+    r = cliente.get("/login", follow_redirects=False)
+    assert r.status_code == 303 and r.headers["location"] == "/"

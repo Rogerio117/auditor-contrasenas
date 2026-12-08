@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.middleware.sessions import SessionMiddleware
@@ -39,6 +39,7 @@ app.include_router(usuarios.router)
 
 @app.get("/", response_class=HTMLResponse)
 def inicio(request: Request):
-    return templates.TemplateResponse(
-        request, "index.html", {"usuario": request.session.get("usuario")}
-    )
+    usuario = request.session.get("usuario")
+    if not usuario:
+        return RedirectResponse("/login", status_code=303)     # sin sesión: directo al login
+    return templates.TemplateResponse(request, "index.html", {"usuario": usuario})

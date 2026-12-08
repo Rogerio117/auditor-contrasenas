@@ -15,6 +15,7 @@ async function auditar(passwords, ruta = "/api/auditar") {
     body: JSON.stringify({ passwords: passwords }),
   });
   if (resp.status === 401) {
+    window.location.href = "/login";      // sin sesión: manda a la pantalla de login
     throw new Error("Inicia sesión para auditar lotes.");
   }
   if (resp.status === 429) {
